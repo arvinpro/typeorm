@@ -3,6 +3,7 @@ import "reflect-metadata";
 import { DataSource } from "typeorm";
 import dotenv from "dotenv";
 import { User } from "../entities/User.js";
+import { Post } from "../entities/Post.js";
 
 dotenv.config();
 
@@ -28,6 +29,6 @@ export const AppDataSource = new DataSource({
   synchronize: true,
   logging: true,
 
-  entities: [User],
+  entities: [User, Post],
   migrations: ["src/migrations/**/*.ts"],
 });
